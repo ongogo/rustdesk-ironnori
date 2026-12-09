@@ -108,14 +108,14 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Hardcode ironnori server and key
+      - name: Hardcode huicui server and key
         shell: bash
         run: |
           python3 - <<'PY'
           import re
           f = "libs/hbb_common/src/config.rs"
           s = open(f, encoding="utf-8").read()
-          s, n1 = re.subn(r'pub const RENDEZVOUS_SERVERS: &\[&str\] = [^;]*;', 'pub const RENDEZVOUS_SERVERS: &[&str] = &["rd.ironnori.cc"];', s, count=1)
+          s, n1 = re.subn(r'pub const RENDEZVOUS_SERVERS: &\[&str\] = [^;]*;', 'pub const RENDEZVOUS_SERVERS: &[&str] = &["rd.huicui.ai"];', s, count=1)
           s, n2 = re.subn(r'pub const RS_PUB_KEY: &str = "[^"]*";', 'pub const RS_PUB_KEY: &str = "xyNhn9EB63c8oPiwPc1GOVuQOnUNjEMQVB+oYCwaaJY=";', s, count=1)
           assert n1 == 1 and n2 == 1, (n1, n2)
           open(f, "w", encoding="utf-8").write(s)
